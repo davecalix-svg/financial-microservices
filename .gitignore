@@ -1,0 +1,36 @@
+# Dependencias
+node_modules
+
+# Compilados
+dist
+build
+
+# Configuración IDE
+.idea
+
+# Archivos de entorno
+.env
+.env.local
+.env..local
+
+# Logs
+.log
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Docker
+.pid
+.seed
+docker-compose.override.yml
+
+# Coverage
+coverage
+
+# Cache
+.cache
+.tmp

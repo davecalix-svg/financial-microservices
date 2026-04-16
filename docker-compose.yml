@@ -1,0 +1,16 @@
+services:
+  postgres-clientes:
+    image: postgres:15
+    container_name: postgres-clientes
+    restart: always
+    environment:
+      POSTGRES_DB: clientes_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_clientes_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_clientes_data:
