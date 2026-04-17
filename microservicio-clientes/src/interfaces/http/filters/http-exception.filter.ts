@@ -2,36 +2,31 @@ import {
     ExceptionFilter,
     Catch,
     ArgumentsHost,
-    HttpStatus,
+    HttpException,
 } from '@nestjs/common';
-import { Request, Response } from 'express';
-import { ClienteNotFoundException } from '../../../domain/exceptions/cliente-not-found.exception';
 
-@Catch()
+@Catch(HttpException)
 export class GlobalExceptionFilter implements ExceptionFilter {
-    catch(exception: any, host: ArgumentsHost) {
+    catch(exception: HttpException, host: ArgumentsHost) {
         const ctx = host.switchToHttp();
-        const response = ctx.getResponse<Response>();
-        const request = ctx.getRequest<Request>();
+        const response = ctx.getResponse();
 
-        let status = HttpStatus.INTERNAL_SERVER_ERROR;
-        let message = 'Internal server error';
+        const status = exception.getStatus();
+        const exceptionResponse = exception.getResponse();
 
-        if (exception instanceof ClienteNotFoundException) {
-            status = HttpStatus.NOT_FOUND;
-            message = exception.message;
-        }
+        let message: any = exceptionResponse;
 
-        else if (exception?.code === 'P2002') {
-            status = HttpStatus.CONFLICT;
-            message = 'Cliente ya existe';
+        if (typeof exceptionResponse === 'string') {
+            message = [exceptionResponse];
+        } else if (typeof exceptionResponse === 'object') {
+            const res: any = exceptionResponse;
+            message = res.message || res;
         }
 
         response.status(status).json({
             statusCode: status,
             message,
             timestamp: new Date().toISOString(),
-            path: request.url,
         });
     }
 }

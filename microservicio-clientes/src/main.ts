@@ -10,7 +10,7 @@ async function bootstrap() {
         new ValidationPipe({
             whitelist: true,
             forbidNonWhitelisted: true,
-            transform: true, // 🔥 importante (como Spring)
+            transform: true,
         }),
     );
 
