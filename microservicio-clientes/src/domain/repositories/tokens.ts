@@ -1,0 +1,1 @@
+export const CLIENTE_REPOSITORY = Symbol('CLIENTE_REPOSITORY');

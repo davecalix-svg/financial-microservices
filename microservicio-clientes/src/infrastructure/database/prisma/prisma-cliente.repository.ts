@@ -55,7 +55,7 @@ export class PrismaClienteRepository implements ClienteRepository {
 
     async findById(clienteId: string): Promise<Cliente | null> {
         const cliente = await this.prisma.cliente.findUnique({
-            where: {clienteId},
+            where: {clienteId: clienteId },
         });
 
         if (!cliente) return null;

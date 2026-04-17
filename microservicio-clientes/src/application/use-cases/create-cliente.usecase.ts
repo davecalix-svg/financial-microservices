@@ -1,16 +1,22 @@
 import {Cliente} from '../../domain/entities/cliente.entity';
-import {ClienteRepository} from '../../domain/repositories/cliente.repository';
+import type {ClienteRepository} from '../../domain/repositories/cliente.repository';
 import * as bcrypt from 'bcrypt';
 import {CreateClienteDto} from "../../interfaces/http/dtos/create-cliente.dto";
-import {ClienteNotFoundException} from "../../domain/exceptions/cliente-not-found.exception";
+import {Inject, Injectable} from "@nestjs/common";
+import {CLIENTE_REPOSITORY} from "../../domain/repositories/tokens";
 
+@Injectable()
 export class CreateClienteUseCase {
-    constructor(private readonly clienteRepository: ClienteRepository) {
+
+    constructor(
+        @Inject(CLIENTE_REPOSITORY)
+        private readonly clienteRepository: ClienteRepository,
+    ) {
     }
 
     async execute(data: CreateClienteDto): Promise<Cliente> {
-
         const hashedPassword = await bcrypt.hash(data.contrasena, 10);
+
         const cliente = new Cliente(
             data.nombre,
             data.genero,
@@ -24,14 +30,5 @@ export class CreateClienteUseCase {
         );
 
         return this.clienteRepository.create(cliente);
-    }
-
-    async findById(clienteId: string): Promise<Cliente>{
-        const cliente = await this.clienteRepository.findById(clienteId);
-        if (!cliente) {
-            throw new ClienteNotFoundException(clienteId);
-        }
-
-        return cliente;
     }
 }

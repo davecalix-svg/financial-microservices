@@ -22,6 +22,11 @@ export class GlobalExceptionFilter implements ExceptionFilter {
             message = exception.message;
         }
 
+        else if (exception?.code === 'P2002') {
+            status = HttpStatus.CONFLICT;
+            message = 'Cliente ya existe';
+        }
+
         response.status(status).json({
             statusCode: status,
             message,

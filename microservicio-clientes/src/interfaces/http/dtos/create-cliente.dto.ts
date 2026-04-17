@@ -1,11 +1,20 @@
-import {IsString, IsInt, IsBoolean, IsNotEmpty, Min} from 'class-validator';
+import {
+    IsString,
+    IsInt,
+    IsBoolean,
+    IsNotEmpty,
+    Min,
+    Length,
+} from 'class-validator';
 
 export class CreateClienteDto {
     @IsString()
     @IsNotEmpty()
+    @Length(2, 50)
     nombre: string;
 
     @IsString()
+    @IsNotEmpty()
     genero: string;
 
     @IsInt()
@@ -17,9 +26,11 @@ export class CreateClienteDto {
     identificacion: string;
 
     @IsString()
+    @IsNotEmpty()
     direccion: string;
 
     @IsString()
+    @IsNotEmpty()
     telefono: string;
 
     @IsString()
@@ -28,6 +39,7 @@ export class CreateClienteDto {
 
     @IsString()
     @IsNotEmpty()
+    @Length(4, 100)
     contrasena: string;
 
     @IsBoolean()

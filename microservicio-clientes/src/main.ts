@@ -6,15 +6,17 @@ import {GlobalExceptionFilter} from "./interfaces/http/filters/http-exception.fi
 async function bootstrap() {
     const app = await NestFactory.create(AppModule);
 
-    app.useGlobalPipes(new ValidationPipe({
-        whitelist: true,
-        forbidNonWhitelisted: true,
-        transform: true,
-    }));
+    app.useGlobalPipes(
+        new ValidationPipe({
+            whitelist: true,
+            forbidNonWhitelisted: true,
+            transform: true, // 🔥 importante (como Spring)
+        }),
+    );
 
     app.useGlobalFilters(new GlobalExceptionFilter());
 
-    await app.listen(process.env.PORT ?? 3000);
+    await app.listen(process.env.PORT || 3000);
 }
 
 bootstrap();
